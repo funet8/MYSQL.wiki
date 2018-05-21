@@ -49,9 +49,9 @@ CHANGE MASTER TO MASTER_LOG_FILE='mysql-bin.000386', MASTER_LOG_POS=1056082051;
 4.导入备份文件master.sql到从库
 
 ```
-# mysql -u zhts_lmg -p < /root/master.sql
+# mysql -u root -p < /root/master.sql
 主从配置
-# mysql -u zhts_lmg -p
+# mysql -u root -p
 
 MariaDB [(none)]> stop slave;
 MariaDB [(none)]> reset slave;
