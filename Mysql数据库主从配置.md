@@ -44,7 +44,10 @@ CHANGE MASTER TO MASTER_LOG_FILE='mysql-bin.000386', MASTER_LOG_POS=1056082051;
 ```
 # scp -P 60920 root@192.168.20.188:/root/master.sql /root/master.sql 
 # /usr/bin/rsync -e 'ssh -p 60920' -ahqzt root@192.168.20.188:/root/master.sql /root/master.sql
+```
+
 4.导入备份文件master.sql到从库
+
 ```
 # mysql -u zhts_lmg -p < /root/master.sql
 主从配置
