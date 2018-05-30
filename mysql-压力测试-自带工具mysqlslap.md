@@ -59,14 +59,33 @@ Benchmark
 ### 迭代测试。用于需要多次执行测试得到平均值。
 ```
 # mysqlslap -a -i 10 -uroot -p123456
+Benchmark
+        Average number of seconds to run all queries: 0.063 seconds
+        Minimum number of seconds to run all queries: 0.053 seconds
+        Maximum number of seconds to run all queries: 0.084 seconds
+        Number of clients running queries: 1
+        Average number of queries per client: 0
 
-# mysqlslap ---auto-generate-sql-add-autoincrement -a -uroot -p123456
+# mysqlslap --auto-generate-sql-add-autoincrement -a -uroot -p123456
 # mysqlslap -a --auto-generate-sql-load-type=read -uroot -p123456
 # mysqlslap -a --auto-generate-secondary-indexes=3 -uroot -p123456
 # mysqlslap -a --auto-generate-sql-write-number=1000 -uroot -p123456
 # mysqlslap --create-schema world -q "select count(*) from City" -uroot -p123456
 # mysqlslap -a -e innodb -uroot -p123456
 # mysqlslap -a --number-of-queries=10 -uroot -p123456
+```
+### 测试同时不同的存储引擎的性能进行对比：
+```
+# mysqlslap -a --concurrency=50,100 --number-of-queries 1000 --iterations=5 --engine=myisam,innodb --debug-info -uroot -p123456
+```
+
+### 执行一次测试，分别50和100个并发，执行1000次总查询：
+```
+# mysqlslap -a --concurrency=50,100 --number-of-queries 1000 --debug-info -uroot -p123456
+```
+50和100个并发分别得到一次测试结果(Benchmark)，并发数越多，执行完所有查询的时间越长。为了准确起见，可以多迭代测试几次:
+```
+# mysqlslap -a --concurrency=50,100 --number-of-queries 1000 --iterations=5 --debug-info -uroot -p123456
 ```
 
 
